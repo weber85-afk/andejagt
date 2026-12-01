@@ -12,6 +12,7 @@ Skriv nye idéer her! Når en idé er lavet, flyttes den ned under **Færdigt**.
 
 ## Færdigt ✅
 
+- [x] Spil på iPad: joystick til at gå, træk for at kigge rundt, og knapper til at skyde, bruge, hoppe og meget mere (☰)
 - [x] Gå rundt med WASD, hoppe og løbe
 - [x] Se gennem figurens øjne, eller bag figuren (**V**)
 - [x] Ænder der flyver rundt og rapper

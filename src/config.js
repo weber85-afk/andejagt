@@ -57,6 +57,14 @@ export const config = {
     waterSlowdown: 0.55,   // Man går langsommere i søen
   },
 
+  // --- Styring på iPad og andre skærme man trykker på (touch.js) ---
+  touch: {
+    lookSpeed: 2.5,        // Hvor hurtigt man kigger rundt, når man trækker med fingeren
+    stickSize: 60,         // Hvor langt joysticket kan trækkes (i pixels)
+    walkAt: 0.35,          // Hvor langt joysticket skal trækkes, før man går
+    runAt: 0.9,            // Trækker man joysticket næsten helt ud, løber man
+  },
+
   // --- Kamera ---
   camera: {
     startMode: 'first',    // 'first' = gennem øjnene, 'third' = bag figuren

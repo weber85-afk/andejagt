@@ -385,6 +385,10 @@ export function createWeapon(game) {
     // Hvor meget der er zoomet ind (1 = ingen zoom). Bruges til at gøre musen langsommere.
     get zoom() { return zoom; },
     get current() { return current; },
+    // Våbnene man har, i samme rækkefølge som tasterne 1-6 (bruges af knappen på iPad)
+    get owned() {
+      return ['rifle', 'shotgun', 'bigRifle', 'rod', 'bow', 'detector'].map((id) => (id === 'rifle' || shop.has(SHOP_ID[id] ?? id) ? id : null));
+    },
     addAmmo(n) {
       reserve += n;
     },

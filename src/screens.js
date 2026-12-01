@@ -19,8 +19,15 @@ export function createScreens(game, canvas) {
     return b;
   }
 
+  // Knapperne på iPad (touch.js) vises kun, mens man er inde i spillet
+  function setInGame(on) {
+    document.body.classList.toggle('in-game', on);
+    if (!on) game.touch?.reset();
+  }
+
   function showOverlay({ heading, text, statusText = '' }) {
     game.paused = true;
+    setInGame(false);
     if (game.settings.music && !game.sound.musicPlaying) game.sound.startMusic('menu');
     title.textContent = heading;
     sub.textContent = text;
@@ -110,9 +117,15 @@ export function createScreens(game, canvas) {
     overlay.classList.add('hidden');
     game.paused = false;
     playing = true;
+    setInGame(true);
   }
 
   async function lockMouse() {
+    // På en iPad er der ingen mus at låse
+    if (game.touch?.on) {
+      resume();
+      return;
+    }
     try {
       await canvas.requestPointerLock();
     } catch {
@@ -180,6 +193,7 @@ export function createScreens(game, canvas) {
       openMenu = element;
       game.paused = true;
       element.classList.remove('hidden');
+      setInGame(false);
       if (document.pointerLockElement) document.exitPointerLock();
     },
     closeMenu,

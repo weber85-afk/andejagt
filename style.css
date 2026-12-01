@@ -7,6 +7,9 @@ html, body {
   background: #8fd3ff;
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #game, #game canvas {
@@ -477,3 +480,86 @@ kbd {
 .item .buy button { font-size: 18px; padding: 10px 16px; box-shadow: 0 4px 0 #a3421a; }
 .item .missing { font-size: 13px; color: #a3421a; margin-top: 6px; }
 .item .done { font-size: 18px; font-weight: bold; color: #2e7d32; }
+
+/* --- Styring på iPad (src/touch.js) --- */
+#touch { display: none; }
+body.touch.in-game #touch { display: block; }
+body.touch .key-controls, body:not(.touch) .touch-controls { display: none; }
+body.touch.in-game #camera-hint { display: none; }
+body.touch.in-game #ammo { bottom: calc(300px + env(safe-area-inset-bottom)); right: 24px; }
+#touch-zone { position: fixed; inset: 0; touch-action: none; }
+#stick {
+  position: fixed;
+  width: 130px;
+  height: 130px;
+  margin: -65px 0 0 -65px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  background: rgba(30, 40, 20, 0.3);
+  pointer-events: none;
+  display: none;
+}
+#stick.active { display: block; }
+#stick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+#touch button {
+  position: fixed;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  background: rgba(40, 30, 15, 0.55);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  font-family: inherit;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+#touch button.hidden { display: none; }
+#touch .icon { font-size: 30px; line-height: 1.1; }
+#touch .lbl { font-size: 12px; font-weight: bold; }
+#touch button.down { transform: scale(0.92); background: rgba(255, 255, 255, 0.35); }
+/* Knapperne nederst til højre */
+#t-shoot { right: calc(24px + env(safe-area-inset-right)); bottom: calc(28px + env(safe-area-inset-bottom)); width: 124px !important; height: 124px !important; background: rgba(190, 50, 30, 0.6) !important; }
+#t-shoot .icon { font-size: 48px; }
+#t-use, #t-photo-stop { right: calc(164px + env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); width: 98px !important; height: 98px !important; }
+#t-use .icon { font-size: 38px; }
+#t-use.ready { background: rgba(46, 125, 50, 0.8); border-color: #c8ffb0; }
+#t-jump { right: calc(276px + env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); }
+#t-reload { right: calc(46px + env(safe-area-inset-right)); bottom: calc(166px + env(safe-area-inset-bottom)); }
+#t-scope { right: calc(140px + env(safe-area-inset-right)); bottom: calc(140px + env(safe-area-inset-bottom)); }
+#t-weapon { right: calc(230px + env(safe-area-inset-right)); bottom: calc(132px + env(safe-area-inset-bottom)); }
+/* I fotomode vises kun knapperne til at tage billeder */
+body.touch-photo #touch-top, body.touch-photo #touch-more, body.touch-photo #touch-buttons button:not(#t-shoot):not(#t-photo-stop) { display: none; }
+/* Pause og ☰ i højre side */
+#touch-top { position: fixed; right: calc(16px + env(safe-area-inset-right)); top: 42%; }
+#touch-top button { position: static; width: 60px; height: 60px; margin-bottom: 12px; }
+#touch-top .icon { font-size: 28px; }
+#touch-more {
+  position: fixed;
+  right: calc(96px + env(safe-area-inset-right));
+  top: 22%;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 416px;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(30, 25, 15, 0.8);
+}
+#touch-more.hidden { display: none; }
+#touch-more button { position: static; width: 88px; height: 88px; }

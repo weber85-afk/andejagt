@@ -50,6 +50,7 @@ python3 tools/version.py
 - Musen kan ikke låses i Claude-browserpanelet. Brug derfor `game.screens.playWithoutMouseLock()` for at komme forbi start- og pausemenuen. Når man lukker en menu med `closeMenu(true)`, fejler låsningen bagefter og viser pausemenuen igen, så kald `playWithoutMouseLock()` efter et kort øjeblik.
 - Når panelet er skjult, kører `requestAnimationFrame` ikke. Kør så tiden frem manuelt ved at kalde `update(dt)` på alle `game.systems`, og tegn med `game.render()`.
 - Tidspunktet på dagen sættes med `game.saveables.dayNight.load({ time, day })`.
+- iPad kan testes med Playwright (WebKit eller Chrome) og `devices['iPad Pro 11 landscape']`. Knapperne trykkes med `tap()`, og joysticket kan styres med `Input.dispatchTouchEvent` via CDP i Chrome.
 - Tjek for syntaksfejl i alle filer:
 
   ```bash
@@ -138,6 +139,7 @@ python3 tools/version.py
   - `wardrobe`: hatte og vestefarver
   - `score`: point ud fra events. Har `cookedPoints(type)`.
   - `save`: gemmer i localStorage og omdanner ældre gem (fx `rawDucks` til `bag.duck`)
+  - `touch`: styring på iPad (`src/touch.js`). Joystick i venstre side, træk i højre side for at kigge rundt, og knapper der "trykker" på tasterne via `game.input.hold(code, on)`, `press(code)`, `mouseButton(down)` og `look(dx, dy)`. ☰ viser flere knapper (kun dem man har købt, se `MORE`). Bruger man en ny tast, skal den også have en knap her. Knapperne vises kun, når `<body>` har klassen `touch` (sat ved tryk på skærmen, fjernet ved museklik) og `in-game` (sat af `screens`). `game.touch.keyName(text)` laver "Tryk E" om til "Tryk ✋" og bruges af `hud` og `tips`. Med touch låses musen ikke.
   - `hud`: tekst oven på spillet og `fade()`
 - `src/catalog.js` har `makeCarcass(type)`, som er figurer af vildt, der ligger stille. Typerne og deres point står i `config.foods`.
 - `src/screens.js` (ikke et system) styrer startskærm, pausemenu (Esc), indstillinger, fuld skærm og pointer lock.

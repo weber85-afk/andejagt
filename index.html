@@ -2,9 +2,9 @@
 <html lang="da">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Andejagt</title>
-  <link rel="stylesheet" href="style.css?v=ee10a48e">
+  <link rel="stylesheet" href="style.css?v=e1882e78">
   <script type="importmap">
     {
       "imports": {
@@ -20,7 +20,7 @@
         "./src/catalog.js": "./src/catalog.js?v=7d7072cf",
         "./src/cave.js": "./src/cave.js?v=c97bbc68",
         "./src/cold.js": "./src/cold.js?v=af552ffb",
-        "./src/config.js": "./src/config.js?v=fb700eaa",
+        "./src/config.js": "./src/config.js?v=3bac3086",
         "./src/daynight.js": "./src/daynight.js?v=47d91a95",
         "./src/decor.js": "./src/decor.js?v=4789c560",
         "./src/dog.js": "./src/dog.js?v=26efa376",
@@ -33,12 +33,12 @@
         "./src/fox.js": "./src/fox.js?v=bd71f1bd",
         "./src/game.js": "./src/game.js?v=fb899028",
         "./src/gear.js": "./src/gear.js?v=13cc2ff2",
-        "./src/hud.js": "./src/hud.js?v=756673d7",
+        "./src/hud.js": "./src/hud.js?v=d7b79d92",
         "./src/hunger.js": "./src/hunger.js?v=8965fd60",
-        "./src/input.js": "./src/input.js?v=6af1c03d",
+        "./src/input.js": "./src/input.js?v=3f57c5e8",
         "./src/life.js": "./src/life.js?v=ee4d39ab",
         "./src/lighthouse.js": "./src/lighthouse.js?v=ae7cbdb0",
-        "./src/main.js": "./src/main.js?v=8110e7a3",
+        "./src/main.js": "./src/main.js?v=e2de48dc",
         "./src/map.js": "./src/map.js?v=9da881b5",
         "./src/models.js": "./src/models.js?v=27c30da6",
         "./src/moor.js": "./src/moor.js?v=de0b24f8",
@@ -51,7 +51,7 @@
         "./src/rides.js": "./src/rides.js?v=556cd97c",
         "./src/save.js": "./src/save.js?v=bcd0ff3d",
         "./src/score.js": "./src/score.js?v=d0ee0ca6",
-        "./src/screens.js": "./src/screens.js?v=944599e3",
+        "./src/screens.js": "./src/screens.js?v=33672e96",
         "./src/sea.js": "./src/sea.js?v=a4ba4c7a",
         "./src/seasons.js": "./src/seasons.js?v=1dc05c77",
         "./src/settings.js": "./src/settings.js?v=43a81d44",
@@ -61,14 +61,15 @@
         "./src/sound.js": "./src/sound.js?v=f768047e",
         "./src/stats.js": "./src/stats.js?v=a99681cf",
         "./src/textures.js": "./src/textures.js?v=e3b7f303",
-        "./src/tips.js": "./src/tips.js?v=e2811cfc",
+        "./src/tips.js": "./src/tips.js?v=50437c85",
+        "./src/touch.js": "./src/touch.js?v=b12239cd",
         "./src/tower.js": "./src/tower.js?v=6befbbab",
         "./src/tracks.js": "./src/tracks.js?v=f0a5497c",
         "./src/traps.js": "./src/traps.js?v=17d4ab01",
         "./src/treasure.js": "./src/treasure.js?v=a9fe9427",
         "./src/trophies.js": "./src/trophies.js?v=4197775d",
         "./src/wardrobe.js": "./src/wardrobe.js?v=eeaf1727",
-        "./src/weapon.js": "./src/weapon.js?v=b701ce24",
+        "./src/weapon.js": "./src/weapon.js?v=bcd3d8f7",
         "./src/weather.js": "./src/weather.js?v=8adf2e42",
         "./src/wildlife.js": "./src/wildlife.js?v=016c6c34",
         "./src/world.js": "./src/world.js?v=138aa391",
@@ -130,7 +131,20 @@
     <div class="panel">
       <h1 id="overlay-title">🦆 Andejagt 🔥</h1>
       <p class="sub" id="overlay-sub">Jag ænder og vildt, steg det over bålet, og kør til Storskoven!</p>
-      <div class="controls">
+      <!-- Styring på iPad (vises i stedet for tasterne, når man trykker på skærmen) -->
+      <div class="controls touch-controls">
+        <span>🕹️</span><span>Venstre side: gå (træk helt ud for at løbe)</span>
+        <span>👆</span><span>Træk i højre side: kig rundt</span>
+        <span>🎯</span><span>Skyd · 🎣 kast med fiskestangen</span>
+        <span>✋</span><span>Brug (bål, butik, bil, seng ...)</span>
+        <span>⬆️</span><span>Hop · 🛑 bremse i bilen</span>
+        <span>🔄</span><span>Lad om · 📻 radio i bilen</span>
+        <span>🔫</span><span>Skift våben</span>
+        <span>🔭</span><span>Kikkertsigte</span>
+        <span>☰</span><span>Mere: spis, kort, kamera, fløjte, lygte ...</span>
+        <span>⏸️</span><span>Pause</span>
+      </div>
+      <div class="controls key-controls">
         <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Gå rundt</span>
         <span><kbd>Mus</kbd></span><span>Kig rundt</span>
         <span><kbd>Klik</kbd></span><span>Skyd</span>

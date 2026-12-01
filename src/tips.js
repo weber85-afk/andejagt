@@ -35,7 +35,7 @@ export function createTips(game) {
     },
 
     update() {
-      const text = step < STEPS.length ? STEPS[step].text : '';
+      const text = step < STEPS.length ? game.touch?.keyName(STEPS[step].text) ?? STEPS[step].text : '';
       if (text !== last) {
         el.textContent = last = text;
       }

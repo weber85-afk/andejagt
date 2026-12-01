@@ -36,6 +36,7 @@ import { createRanger } from './ranger.js';
 import { createScore } from './score.js';
 import { createSave } from './save.js';
 import { createScreens } from './screens.js';
+import { createTouch } from './touch.js';
 import { createSettings } from './settings.js';
 import { createPhoto } from './photo.js';
 import { createTips } from './tips.js';
@@ -164,6 +165,7 @@ game.add('hunger', createHunger(game));
 game.add('stats', createStats(game));
 game.add('dogPetting', { update: () => game.dogs.petUpdate() });   // sidst, så E først bruges til andet
 game.add('tips', createTips(game));
+game.add('touch', createTouch(game));   // knapperne på iPad, efter alt der viser "Tryk E"
 game.add('save', createSave(game));
 
 // HUD'en skal opdateres til sidst, så den viser det nyeste

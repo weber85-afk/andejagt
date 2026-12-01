@@ -10,10 +10,13 @@ export function createHud(game) {
   let promptHtml = '';
   let lastPrompt = '';
 
+  // På iPad står der fx "Tryk ✋" i stedet for "Tryk E" (se touch.js)
+  const keyName = (text) => game.touch?.keyName(text) ?? text;
+
   game.on('message', ({ text }) => {
     const div = document.createElement('div');
     div.className = 'msg';
-    div.textContent = text;
+    div.textContent = keyName(text);
     messages.appendChild(div);
     setTimeout(() => div.remove(), 2200);
     while (messages.children.length > 3) messages.firstChild.remove();
@@ -53,7 +56,7 @@ export function createHud(game) {
       }
 
       if (promptHtml !== lastPrompt) {
-        prompt.innerHTML = promptHtml;
+        prompt.innerHTML = keyName(promptHtml);
         lastPrompt = promptHtml;
       }
       promptHtml = '';
